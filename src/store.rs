@@ -19,6 +19,8 @@ pub enum VideoStatus {
     Pending,
     /// Belongs to a chat.
     Used,
+    /// Somebody moved on to something newer. A reply still brings it back.
+    Aside,
     Failed,
 }
 

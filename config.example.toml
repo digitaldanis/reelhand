@@ -12,7 +12,7 @@ turn_timeout_minutes = 60
 [watch]
 summary = true              # describe videos that arrive without a message
 grace_seconds = 15          # wait this long for a message first
-bundle_minutes = 30         # videos this close together belong together
+bundle_minutes = 5          # videos this close together belong together
 max_frames = 36
 max_duration_minutes = 20
 max_megabytes = 300

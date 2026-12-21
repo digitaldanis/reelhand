@@ -166,7 +166,10 @@ impl Engine {
                 let pending = self
                     .store
                     .read(|s| s.pending_videos(&peer, self.config.watch.bundle_minutes));
-                if pending.is_empty() {
+                if !videos.is_empty() {
+                    // It is about the video it came with, not about older ones.
+                    None
+                } else if pending.is_empty() {
                     self.active_chat(&peer)
                 } else {
                     videos = pending;
@@ -437,7 +440,7 @@ impl Engine {
         self.store.read(|s| {
             s.videos
                 .get(&video)
-                .is_some_and(|v| v.status == VideoStatus::Pending)
+                .is_some_and(|v| matches!(v.status, VideoStatus::Pending | VideoStatus::Aside))
         })
     }
 
@@ -518,11 +521,12 @@ impl Engine {
         })?;
         let workspace = create_workspace(&self.config.workspace_dir(), id, &title)?;
         self.store.update(|s| {
-            for video in &videos {
-                if let Some(video) = s.videos.get_mut(video)
-                    && video.status == VideoStatus::Pending
-                {
+            for video in s.videos.values_mut().filter(|v| v.owner == *peer) {
+                if videos.contains(&video.id) && video.status != VideoStatus::Failed {
                     video.status = VideoStatus::Used;
+                } else if video.status == VideoStatus::Pending {
+                    // Otherwise the next message would go to this one.
+                    video.status = VideoStatus::Aside;
                 }
             }
             s.chats.insert(
@@ -561,7 +565,7 @@ impl Engine {
         self.store.update(|s| {
             for video in &videos {
                 if let Some(video) = s.videos.get_mut(video)
-                    && video.status == VideoStatus::Pending
+                    && video.status != VideoStatus::Failed
                 {
                     video.status = VideoStatus::Used;
                 }

@@ -311,3 +311,20 @@ async fn people_cannot_reach_each_others_chats() {
     w.send("you", "/chats", None, None).await;
     w.message("No chats yet").await;
 }
+
+#[tokio::test]
+async fn older_videos_stay_out_of_it_but_a_reply_brings_them_back() {
+    let w = World::paired(0).await;
+    w.send("me", "", Some("clip"), None).await;
+    let described = w.message("A lamp made of wood.").await;
+    w.send("me", "build this one", Some("clip"), None).await;
+    w.message("#1 · build this one").await;
+    w.send("me", "bigger please", None, None).await;
+    w.idle().await;
+    assert_eq!(w.store.read(|s| s.chats.len()), 1);
+    assert_eq!(w.store.read(|s| s.chats[&1].videos.clone()), [2]);
+
+    w.send("me", "now the lamp", None, Some(described)).await;
+    w.idle().await;
+    assert_eq!(w.store.read(|s| s.chats[&2].videos.clone()), [1]);
+}

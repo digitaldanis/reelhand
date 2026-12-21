@@ -71,7 +71,7 @@ impl Default for WatchConfig {
         Self {
             summary: true,
             grace_seconds: 15,
-            bundle_minutes: 30,
+            bundle_minutes: 5,
             max_frames: 36,
             max_duration_minutes: 20,
             max_megabytes: 300,
