@@ -25,7 +25,7 @@ access = "build"
 
 `full` lets the agent do everything you can do, without asking. Only use it on a machine you could wipe.
 
-Claude's auto mode is not available on every plan. If Claude complains, use `extra_args = ["--permission-mode", "acceptEdits"]`; it can then edit files but runs fewer commands.
+If Claude reports that auto mode is not available for you, use `extra_args = ["--permission-mode", "acceptEdits"]`; it can then edit files but runs fewer commands.
 
 ## Your own agent
 
