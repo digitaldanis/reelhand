@@ -1,0 +1,44 @@
+[package]
+name = "reelhand"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+description = "Send a reel. Get it for real. DM videos to your own AI agent: it watches them and builds what you ask for."
+license = "MIT"
+repository = "https://github.com/digitaldanis/reelhand"
+readme = "README.md"
+keywords = ["agent", "instagram", "telegram", "claude", "codex"]
+categories = ["command-line-utilities"]
+exclude = ["assets/*.png", ".github"]
+
+[dependencies]
+anyhow = "1"
+async-trait = "0.1"
+axum = { version = "0.8", default-features = false, features = ["http1", "tokio", "query"] }
+chrono = { version = "0.4", default-features = false, features = ["clock", "serde", "std"] }
+clap = { version = "4", features = ["derive"] }
+dirs = "6"
+futures-util = "0.3"
+hex = "0.4"
+hmac = "0.12"
+libc = "0.2"
+reqwest = { version = "0.12", default-features = false, features = ["json", "multipart", "stream", "rustls-tls"] }
+rpassword = "7"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+tokio = { version = "1", features = ["fs", "io-util", "macros", "net", "process", "rt-multi-thread", "signal", "sync", "time"] }
+tokio-util = "0.7"
+toml = "0.8"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+url = "2"
+uuid = { version = "1", features = ["v4"] }
+which = "7"
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.release]
+lto = "thin"
+strip = true

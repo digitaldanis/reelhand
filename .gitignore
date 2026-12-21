@@ -1,0 +1,12 @@
+/target
+# never commit credentials or local state
+secrets.toml
+config.toml
+state.json
+pairing.json
+.env
+.env.*
+*.key
+*.pem
+*.session
+cookies*.txt
