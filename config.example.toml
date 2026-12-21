@@ -1,0 +1,51 @@
+# Reelhand settings. `reelhand init` writes this file for you:
+#   Linux  ~/.config/reelhand/config.toml
+#   macOS  ~/Library/Application Support/reelhand/config.toml
+# Everything is optional. Tokens do NOT belong here, they live in secrets.toml.
+
+language = "en"             # Reelhand's own messages: en | de
+agent = "claude"            # claude | codex | antigravity | a custom one
+workspace = "~/reelhand"    # every chat gets a folder in here
+max_parallel = 2            # agents working at the same time
+turn_timeout_minutes = 60
+
+[watch]
+summary = true              # describe videos that arrive without a message
+grace_seconds = 15          # wait this long for a message first
+bundle_minutes = 30         # videos this close together belong together
+max_frames = 36
+max_duration_minutes = 20
+max_megabytes = 300
+extra_hosts = []            # more sites whose links count as videos
+yt_dlp = "yt-dlp"
+# cookies_from_browser = "firefox"   # only if a site refuses anonymous access
+
+[transcribe]
+mode = "off"                # off | local (whisper.cpp) | api
+command = "whisper-cli"
+model_path = ""             # e.g. "/home/me/models/ggml-large-v3-turbo.bin"
+language = "auto"
+api_url = "https://api.openai.com/v1"
+api_model = "whisper-1"
+
+[telegram]
+enabled = false
+
+[instagram]
+enabled = false
+mode = "poll"               # poll | webhook
+poll_seconds = 6
+webhook_bind = "127.0.0.1:8788"
+
+[agents.claude]
+access = "build"            # read | build | full
+# model = "..."
+# bin = "/opt/claude/bin/claude"
+# extra_args = []
+
+# Any other command line agent. The prompt arrives on stdin, the answer is
+# whatever it prints. {session}, {workspace} and {model} are filled in.
+# [agents.mine]
+# bin = "my-agent"
+# args = ["run", "--session", "{session}"]
+# resume_args = ["run", "--continue", "{session}"]
