@@ -861,13 +861,7 @@ pub fn lock(paths: &Paths) -> Result<fs::File> {
         .truncate(false)
         .write(true)
         .open(paths.lock())?;
-    #[cfg(unix)]
-    {
-        use std::os::fd::AsRawFd;
-        // SAFETY: valid descriptor, released when the file is closed.
-        let result = unsafe { libc::flock(file.as_raw_fd(), libc::LOCK_EX | libc::LOCK_NB) };
-        ensure!(result == 0, "Reelhand is already running");
-    }
+    ensure!(file.try_lock().is_ok(), "Reelhand is already running");
     Ok(file)
 }
 

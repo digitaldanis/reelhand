@@ -60,7 +60,7 @@ async fn local(audio: &Path, dir: &Path, config: &Config) -> Result<String> {
     let t = &config.transcribe;
     ensure!(!t.model_path.is_empty(), "transcribe.model_path is not set");
     let out_base = dir.join("whisper");
-    let mut cmd = Command::new(&t.command);
+    let mut cmd = Command::new(proc::program(&t.command));
     cmd.args([
         "-m",
         &t.model_path,

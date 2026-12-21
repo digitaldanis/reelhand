@@ -1,6 +1,6 @@
 //! Whole conversations, with a fake messenger and a shell script as agent.
-//! The video part is real, so ffmpeg has to be installed.
-#![cfg(unix)]
+//! The video part is real, so ffmpeg has to be installed. On Windows run them
+//! from Git Bash, which brings the shell.
 
 use anyhow::Result;
 use async_trait::async_trait;

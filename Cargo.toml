@@ -1,8 +1,8 @@
 [package]
 name = "reelhand"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
-rust-version = "1.88"
+rust-version = "1.89"
 description = "Send a reel. Get it for real. DM videos to your own AI agent: it watches them and builds what you ask for."
 license = "MIT"
 repository = "https://github.com/digitaldanis/reelhand"
@@ -21,7 +21,6 @@ dirs = "6"
 futures-util = "0.3"
 hex = "0.4"
 hmac = "0.12"
-libc = "0.2"
 reqwest = { version = "0.12", default-features = false, features = ["json", "multipart", "stream", "rustls-tls"] }
 rpassword = "7"
 serde = { version = "1", features = ["derive"] }
@@ -35,6 +34,12 @@ tracing-subscriber = { version = "0.3", features = ["env-filter"] }
 url = "2"
 uuid = { version = "1", features = ["v4"] }
 which = "7"
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.60", features = ["Win32_Foundation", "Win32_Security", "Win32_System_JobObjects", "Win32_System_Threading"] }
 
 [dev-dependencies]
 axum = { version = "0.8", default-features = false, features = ["json"] }

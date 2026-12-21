@@ -274,11 +274,13 @@ fn open(paths: &Paths, id: u64) -> Result<()> {
             chat.workspace.display()
         );
     };
-    let status =
-        std::process::Command::new(agents::binary(agent.as_ref(), &config.agent(&chat.agent)))
-            .args(args)
-            .current_dir(&chat.workspace)
-            .status()?;
+    let status = std::process::Command::new(reelhand::proc::program(&agents::binary(
+        agent.as_ref(),
+        &config.agent(&chat.agent),
+    )))
+    .args(args)
+    .current_dir(&chat.workspace)
+    .status()?;
     std::process::exit(status.code().unwrap_or(1));
 }
 

@@ -92,7 +92,7 @@ pub async fn run(
     let agent = by_name(name, config)?;
     let settings = config.agent(name);
     let invocation = agent.invocation(turn, &settings);
-    let mut cmd = Command::new(binary(agent.as_ref(), &settings));
+    let mut cmd = Command::new(proc::program(&binary(agent.as_ref(), &settings)));
     cmd.args(&invocation.args).current_dir(turn.workspace);
     let timeout = Duration::from_secs(config.turn_timeout_minutes * 60);
     let out = proc::run(cmd, invocation.stdin, timeout, cancel).await?;

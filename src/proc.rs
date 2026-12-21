@@ -3,13 +3,14 @@
 use crate::config::SECRET_ENV;
 use anyhow::{Context, Result, bail};
 use std::{
+    path::PathBuf,
     process::Stdio,
     sync::{Arc, Mutex},
     time::Duration,
 };
 use tokio::{
     io::{AsyncRead, AsyncReadExt, AsyncWriteExt},
-    process::Command,
+    process::{Child, Command},
     task::JoinHandle,
 };
 use tokio_util::sync::CancellationToken;
@@ -39,26 +40,90 @@ impl std::fmt::Display for Interrupted {
 }
 impl std::error::Error for Interrupted {}
 
-/// Takes the whole process group down, whatever happens to us.
+/// Takes a program and everything it started down, whatever happens to us.
+#[cfg(unix)]
 struct Group(Option<u32>);
 
+#[cfg(unix)]
 impl Group {
+    fn new(child: &Child) -> Self {
+        Self(child.id())
+    }
     fn signal(&self, signal: i32) {
-        #[cfg(unix)]
         if let Some(pid) = self.0 {
             // SAFETY: plain syscall. The child was started as leader of its
             // own group, so this can never hit our own processes.
             unsafe { libc::killpg(pid as i32, signal) };
         }
-        #[cfg(not(unix))]
-        let _ = signal;
+    }
+    fn ask_to_stop(&self) {
+        self.signal(libc::SIGTERM);
     }
 }
+
+#[cfg(unix)]
 impl Drop for Group {
     fn drop(&mut self) {
-        #[cfg(unix)]
         self.signal(libc::SIGKILL);
     }
+}
+
+/// On Windows the same is done with a job object: when its last handle is
+/// closed, the system ends every process in it.
+#[cfg(windows)]
+struct Group(Option<std::os::windows::io::OwnedHandle>);
+
+#[cfg(windows)]
+impl Group {
+    fn new(child: &Child) -> Self {
+        use std::os::windows::io::{AsRawHandle, FromRawHandle, OwnedHandle};
+        use windows_sys::Win32::System::JobObjects::{
+            AssignProcessToJobObject, CreateJobObjectW, JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE,
+            JOBOBJECT_EXTENDED_LIMIT_INFORMATION, JobObjectExtendedLimitInformation,
+            SetInformationJobObject,
+        };
+        let Some(process) = child.raw_handle() else {
+            return Self(None);
+        };
+        // SAFETY: the job handle is checked and owned from then on, `limits`
+        // outlives the call that reads it, and `process` belongs to `child`.
+        unsafe {
+            let raw = CreateJobObjectW(std::ptr::null(), std::ptr::null());
+            if raw.is_null() {
+                return Self(None);
+            }
+            let job = OwnedHandle::from_raw_handle(raw);
+            let mut limits: JOBOBJECT_EXTENDED_LIMIT_INFORMATION = std::mem::zeroed();
+            limits.BasicLimitInformation.LimitFlags = JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE;
+            let ok = SetInformationJobObject(
+                job.as_raw_handle(),
+                JobObjectExtendedLimitInformation,
+                (&raw const limits).cast(),
+                size_of_val(&limits) as u32,
+            ) != 0
+                && AssignProcessToJobObject(job.as_raw_handle(), process) != 0;
+            if !ok {
+                tracing::warn!("programs started by {process:?} may outlive it");
+            }
+            Self(Some(job))
+        }
+    }
+    /// There is no polite way for programs without a window.
+    fn ask_to_stop(&self) {
+        if let Some(job) = &self.0 {
+            use std::os::windows::io::AsRawHandle;
+            // SAFETY: a valid handle that we own.
+            unsafe {
+                windows_sys::Win32::System::JobObjects::TerminateJobObject(job.as_raw_handle(), 1)
+            };
+        }
+    }
+}
+
+/// Finds a program like a shell would. Windows needs this for the `.cmd`
+/// files that npm creates.
+pub fn program(name: &str) -> PathBuf {
+    which::which(name).unwrap_or_else(|_| name.into())
 }
 
 pub async fn run(
@@ -84,7 +149,7 @@ pub async fn run(
         .kill_on_drop(true)
         .spawn()
         .with_context(|| format!("could not start `{program}`"))?;
-    let group = Group(child.id());
+    let group = Group::new(&child);
 
     if let (Some(text), Some(mut pipe)) = (stdin, child.stdin.take()) {
         // On its own task: a child that talks before it reads must not block us.
@@ -103,8 +168,7 @@ pub async fn run(
     let status = match ended {
         Ok(status) => status,
         Err(reason) => {
-            #[cfg(unix)]
-            group.signal(libc::SIGTERM);
+            group.ask_to_stop();
             let _ = tokio::time::timeout(Duration::from_secs(5), child.wait()).await;
             bail!(reason);
         }
@@ -155,13 +219,13 @@ pub fn tail(text: &str, max_chars: usize) -> String {
     text.chars().skip(skip).collect()
 }
 
-#[cfg(all(test, unix))]
+#[cfg(test)]
 mod tests {
     use super::*;
     use std::time::Instant;
 
     fn sh(script: &str) -> Command {
-        let mut cmd = Command::new("sh");
+        let mut cmd = Command::new(program("sh"));
         cmd.arg("-c").arg(script);
         cmd
     }
@@ -192,7 +256,9 @@ mod tests {
             tokio::time::sleep(Duration::from_millis(300)).await;
             stop.cancel();
         });
-        let script = format!("(sleep 2; touch '{}') & wait", marker.display());
+        // Forward slashes, so the shell on Windows understands it as well.
+        let path = marker.display().to_string().replace('\\', "/");
+        let script = format!("(sleep 2; touch '{path}') & wait");
         let error = run(sh(&script), None, Duration::from_secs(20), &cancel)
             .await
             .unwrap_err();

@@ -305,7 +305,11 @@ impl Config {
     }
 
     pub fn workspace_dir(&self) -> PathBuf {
-        match self.workspace.strip_prefix("~/") {
+        match self
+            .workspace
+            .strip_prefix(['~'])
+            .and_then(|p| p.strip_prefix(['/', '\\']))
+        {
             Some(rest) => dirs::home_dir().unwrap_or_default().join(rest),
             None => PathBuf::from(&self.workspace),
         }

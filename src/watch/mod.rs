@@ -186,7 +186,7 @@ fn yt_dlp_args(url: &str, dir: &Path, config: &Config) -> Vec<String> {
 }
 
 async fn download_page(url: &str, dir: &Path, config: &Config) -> Result<(PathBuf, PageInfo)> {
-    let mut cmd = Command::new(&config.watch.yt_dlp);
+    let mut cmd = Command::new(proc::program(&config.watch.yt_dlp));
     cmd.args(yt_dlp_args(url, dir, config));
     let out = proc::run(cmd, None, DOWNLOAD_TIMEOUT, &CancellationToken::new())
         .await
@@ -267,7 +267,7 @@ fn parse_probe(json: &str) -> Result<Probe> {
 }
 
 async fn probe(file: &Path) -> Result<Probe> {
-    let mut cmd = Command::new("ffprobe");
+    let mut cmd = Command::new(proc::program("ffprobe"));
     cmd.args(["-v", "error", "-protocol_whitelist", "file"])
         .args([
             "-show_entries",
@@ -281,7 +281,7 @@ async fn probe(file: &Path) -> Result<Probe> {
 }
 
 pub(crate) async fn ffmpeg(args: impl IntoIterator<Item = std::ffi::OsString>) -> Result<()> {
-    let mut cmd = Command::new("ffmpeg");
+    let mut cmd = Command::new(proc::program("ffmpeg"));
     cmd.args(["-nostdin", "-v", "error", "-y"]).args(args);
     let out = proc::run(cmd, None, FFMPEG_TIMEOUT, &CancellationToken::new()).await?;
     ensure!(out.success, "ffmpeg: {}", tail(&out.stderr, 300));
