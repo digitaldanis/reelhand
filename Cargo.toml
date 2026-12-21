@@ -37,6 +37,7 @@ uuid = { version = "1", features = ["v4"] }
 which = "7"
 
 [dev-dependencies]
+axum = { version = "0.8", default-features = false, features = ["json"] }
 tempfile = "3"
 
 [profile.release]
