@@ -1,6 +1,6 @@
 [package]
 name = "reelhand"
-version = "0.2.0"
+version = "0.2.1"
 edition = "2024"
 rust-version = "1.89"
 description = "Send Instagram Reels and TikToks to Claude, ChatGPT or Gemini. Your agent watches them and builds what you ask for."

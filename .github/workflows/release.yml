@@ -7,8 +7,18 @@ permissions:
 defaults:
   run:
     shell: bash
+env:
+  GH_TOKEN: ${{ github.token }}
+  GH_REPO: ${{ github.repository }}
+  TAG: ${{ github.ref_name }}
 jobs:
+  # Stays a draft until every package is there, so installers never see half a release.
+  draft:
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --draft --generate-notes --verify-tag
   build:
+    needs: draft
     strategy:
       fail-fast: false
       matrix:
@@ -24,9 +34,6 @@ jobs:
       - run: rustup toolchain install stable --profile minimal && rustup default stable && rustup target add ${{ matrix.target }}
       - run: cargo build --release --locked --target ${{ matrix.target }}
       - name: Package and upload
-        env:
-          GH_TOKEN: ${{ github.token }}
-          TAG: ${{ github.ref_name }}
         run: |
           name="reelhand-${{ matrix.target }}"
           out="target/${{ matrix.target }}/release"
@@ -39,11 +46,16 @@ jobs:
             cp "$out/reelhand" "$name/"
             file="$name.tar.gz"; tar czf "$file" "$name"
           fi
-          shasum -a 256 "$file" > "$file.sha256"
-          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --generate-notes --verify-tag || true
+          if command -v sha256sum >/dev/null; then sum=sha256sum; else sum="shasum -a 256"; fi
+          $sum "$file" > "$file.sha256"
           gh release upload "$TAG" "$file" "$file.sha256" --clobber
-  install:
+  publish:
     needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh release edit "$TAG" --draft=false --latest
+  install:
+    needs: publish
     strategy:
       fail-fast: false
       matrix:
