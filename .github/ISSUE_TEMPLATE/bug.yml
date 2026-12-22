@@ -1,0 +1,17 @@
+name: Something does not work
+description: Tell me what happened
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Please remove tokens, codes and private messages first.
+  - type: textarea
+    id: what
+    attributes: { label: What did you do and what happened? }
+    validations: { required: true }
+  - type: textarea
+    id: doctor
+    attributes: { label: "Output of `reelhand doctor` and `reelhand --version`", render: text }
+  - type: input
+    id: system
+    attributes: { label: System and agent, placeholder: "Windows 11, Codex, Telegram" }

@@ -1,0 +1,10 @@
+# Reelhand
+
+> Open source (MIT, Rust) inbox that lets you send Instagram Reels, TikToks and YouTube Shorts to your own AI agent (Claude Code, OpenAI Codex, Google Antigravity). The agent watches the video and builds what you ask for on your computer. Windows, macOS, Linux.
+
+- [Source and quick start](https://github.com/digitaldanis/reelhand)
+- [Instagram setup](https://github.com/digitaldanis/reelhand/blob/main/docs/instagram.md)
+- [Telegram setup](https://github.com/digitaldanis/reelhand/blob/main/docs/telegram.md)
+- [Agents and permissions](https://github.com/digitaldanis/reelhand/blob/main/docs/agents.md)
+- [How it works](https://github.com/digitaldanis/reelhand/blob/main/docs/how-it-works.md)
+- [Security](https://github.com/digitaldanis/reelhand/blob/main/docs/security.md)

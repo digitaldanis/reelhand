@@ -1,0 +1,12 @@
+name: I tried it
+description: It worked, or half of it did. Both help.
+labels: [report]
+body:
+  - type: input
+    id: setup
+    attributes: { label: System, messenger and agent, placeholder: "macOS, Instagram, Claude" }
+    validations: { required: true }
+  - type: textarea
+    id: how
+    attributes: { label: How did it go? }
+    validations: { required: true }

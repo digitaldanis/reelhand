@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Reelhand: a hand with a play button in its palm">
+  <rect width="256" height="256" rx="58" fill="#FF5130"/>
+  <g transform="translate(12 0)">
+  <g fill="#FFF4E3">
+    <rect x="70" y="58" width="27" height="110" rx="13.5"/>
+    <rect x="101" y="38" width="27" height="120" rx="13.5"/>
+    <rect x="132" y="46" width="27" height="120" rx="13.5"/>
+    <rect x="163" y="70" width="27" height="100" rx="13.5"/>
+    <rect x="70" y="116" width="120" height="104" rx="42"/>
+    <rect x="42" y="118" width="29" height="92" rx="14.5" transform="rotate(-36 56 164)"/>
+  </g>
+  <path d="M113 141.500a7 7 0 0 1 10.600-6l36 21.500a7 7 0 0 1 0 12l-36 21.500a7 7 0 0 1-10.600-6z" fill="#FF5130"/>
+  </g>
+</svg>

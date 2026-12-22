@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Life</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; overscroll-behavior: none; }
+  body { touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+         font: 600 15px/1 system-ui, -apple-system, sans-serif; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+  #trail { image-rendering: auto; filter: blur(3px); }
+  #cells { image-rendering: pixelated; image-rendering: crisp-edges; }
+  #bar {
+    position: fixed; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom));
+    transform: translateX(-50%); display: flex; gap: 6px; padding: 6px;
+    background: rgba(40, 12, 4, .72); border: 1px solid rgba(255, 140, 26, .25);
+    border-radius: 999px; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    transition: opacity .3s;
+  }
+  #bar button {
+    appearance: none; border: 0; background: transparent; color: #ff8c1a;
+    min-width: 46px; height: 46px; padding: 0 12px; border-radius: 999px; font: inherit; cursor: pointer;
+  }
+  #bar button:active, #bar button.on { background: rgba(255, 140, 26, .18); }
+  #hint {
+    position: fixed; top: calc(18px + env(safe-area-inset-top)); left: 0; right: 0; text-align: center;
+    color: rgba(255, 140, 26, .85); pointer-events: none; transition: opacity 1s; text-shadow: 0 0 8px #000;
+  }
+</style>
+</head>
+<body>
+<canvas id="trail"></canvas>
+<canvas id="cells"></canvas>
+<div id="hint">Draw with your finger</div>
+<div id="bar">
+  <button id="play" aria-label="Pause">❚❚</button>
+  <button id="speed" aria-label="Speed">1×</button>
+  <button id="erase" aria-label="Eraser">Erase</button>
+  <button id="rand" aria-label="Random">Random</button>
+  <button id="clear" aria-label="Clear">Clear</button>
+</div>
+<script>
+(() => {
+  const LIVE = [255, 140, 26];
+  const TRAIL = [125, 30, 8];             // brightest ember red of the trail
+  const DECAY = 0.96;                     // trail fade per generation
+  const SPEEDS = [1, 2, 4, 0.5];          // multiplier of base rate
+  const BASE_FPS = 12;
+
+  const trailC = document.getElementById('trail');
+  const cellsC = document.getElementById('cells');
+  const tctx = trailC.getContext('2d');
+  const cctx = cellsC.getContext('2d');
+
+  let W, H, cell, grid, next, heat, cImg, tImg;
+  let running = true, speedIdx = 0, erasing = false;
+
+  function setup(keep) {
+    const vw = innerWidth, vh = innerHeight;
+    cell = Math.max(6, Math.round(Math.min(vw, vh) / 85)); // ~80 cells across a phone
+    const nW = Math.ceil(vw / cell), nH = Math.ceil(vh / cell);
+    const nGrid = new Uint8Array(nW * nH), nHeat = new Float32Array(nW * nH);
+    if (keep && grid) {
+      for (let y = 0; y < Math.min(H, nH); y++)
+        for (let x = 0; x < Math.min(W, nW); x++) {
+          nGrid[y * nW + x] = grid[y * W + x]; nHeat[y * nW + x] = heat[y * W + x];
+        }
+    }
+    W = nW; H = nH; grid = nGrid; heat = nHeat; next = new Uint8Array(W * H);
+    for (const c of [trailC, cellsC]) {
+      c.width = W; c.height = H;
+      c.style.width = W * cell + 'px'; c.style.height = H * cell + 'px';
+    }
+    cImg = cctx.createImageData(W, H);
+    tImg = tctx.createImageData(W, H);
+    if (!keep) randomize(0.28);
+    draw();
+  }
+
+  function randomize(p) {
+    for (let i = 0; i < grid.length; i++) grid[i] = Math.random() < p ? 1 : 0;
+  }
+
+  function step() {
+    for (let y = 0; y < H; y++) {
+      const yu = ((y - 1 + H) % H) * W, ym = y * W, yd = ((y + 1) % H) * W;
+      for (let x = 0; x < W; x++) {
+        const xl = (x - 1 + W) % W, xr = (x + 1) % W;
+        const n = grid[yu + xl] + grid[yu + x] + grid[yu + xr] +
+                  grid[ym + xl] + grid[ym + xr] +
+                  grid[yd + xl] + grid[yd + x] + grid[yd + xr];
+        const i = ym + x;
+        next[i] = (n === 3 || (n === 2 && grid[i])) ? 1 : 0;
+      }
+    }
+    [grid, next] = [next, grid];
+    for (let i = 0; i < grid.length; i++) {
+      heat[i] *= DECAY;
+      if (grid[i]) heat[i] = Math.min(1, heat[i] + 0.13);
+    }
+  }
+
+  function draw() {
+    const c = cImg.data, t = tImg.data;
+    for (let i = 0, j = 0; i < grid.length; i++, j += 4) {
+      if (grid[i]) { c[j] = LIVE[0]; c[j + 1] = LIVE[1]; c[j + 2] = LIVE[2]; c[j + 3] = 255; }
+      else c[j + 3] = 0;
+      const h = Math.pow(heat[i], 0.95);
+      t[j] = TRAIL[0] * h; t[j + 1] = TRAIL[1] * h; t[j + 2] = TRAIL[2] * h; t[j + 3] = 255;
+    }
+    cctx.putImageData(cImg, 0, 0);
+    tctx.putImageData(tImg, 0, 0);
+  }
+
+  // ---- drawing with finger / mouse ----
+  const pointers = new Map();
+  function paintAt(px, py) {
+    const cx = Math.floor(px / cell), cy = Math.floor(py / cell);
+    const r = erasing ? 2 : 1;
+    for (let dy = -r; dy <= r; dy++)
+      for (let dx = -r; dx <= r; dx++) {
+        const x = cx + dx, y = cy + dy;
+        if (x < 0 || y < 0 || x >= W || y >= H) continue;
+        const i = y * W + x;
+        if (erasing) { grid[i] = 0; heat[i] *= 0.3; }
+        else if (dx * dx + dy * dy <= 1 || Math.random() < 0.5) { grid[i] = 1; heat[i] = Math.min(1, heat[i] + 0.4); }
+      }
+  }
+  function line(a, b) {
+    const d = Math.hypot(b.x - a.x, b.y - a.y), n = Math.max(1, Math.ceil(d / (cell * 0.7)));
+    for (let k = 1; k <= n; k++) paintAt(a.x + (b.x - a.x) * k / n, a.y + (b.y - a.y) * k / n);
+  }
+  const ui = document.getElementById('bar');
+  addEventListener('pointerdown', e => {
+    if (ui.contains(e.target)) return;
+    e.preventDefault();
+    hideHint();
+    const p = { x: e.clientX, y: e.clientY };
+    pointers.set(e.pointerId, p);
+    paintAt(p.x, p.y); draw();
+  }, { passive: false });
+  addEventListener('pointermove', e => {
+    const prev = pointers.get(e.pointerId);
+    if (!prev) return;
+    e.preventDefault();
+    const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
+    let last = prev;
+    for (const ev of (evs.length ? evs : [e])) {
+      const p = { x: ev.clientX, y: ev.clientY };
+      line(last, p); last = p;
+    }
+    pointers.set(e.pointerId, last);
+    draw();
+  }, { passive: false });
+  const up = e => pointers.delete(e.pointerId);
+  addEventListener('pointerup', up);
+  addEventListener('pointercancel', up);
+  // block iOS gestures / scrolling
+  document.addEventListener('touchmove', e => e.preventDefault(), { passive: false });
+  document.addEventListener('gesturestart', e => e.preventDefault());
+
+  let hintHidden = false;
+  function hideHint() {
+    if (hintHidden) return; hintHidden = true;
+    document.getElementById('hint').style.opacity = 0;
+  }
+  setTimeout(hideHint, 4000);
+
+  // ---- controls ----
+  const playBtn = document.getElementById('play');
+  playBtn.onclick = () => {
+    running = !running;
+    playBtn.textContent = running ? '❚❚' : '▶';
+    playBtn.setAttribute('aria-label', running ? 'Pause' : 'Play');
+  };
+  const speedBtn = document.getElementById('speed');
+  speedBtn.onclick = () => {
+    speedIdx = (speedIdx + 1) % SPEEDS.length;
+    speedBtn.textContent = (SPEEDS[speedIdx] === 0.5 ? '½' : SPEEDS[speedIdx]) + '×';
+  };
+  const eraseBtn = document.getElementById('erase');
+  eraseBtn.onclick = () => { erasing = !erasing; eraseBtn.classList.toggle('on', erasing); };
+  document.getElementById('rand').onclick = () => { randomize(0.28); draw(); };
+  document.getElementById('clear').onclick = () => { grid.fill(0); heat.fill(0); draw(); };
+  addEventListener('keydown', e => { if (e.code === 'Space') playBtn.onclick(); });
+
+  // ---- loop ----
+  let acc = 0, last = performance.now();
+  function frame(now) {
+    const dt = Math.min(100, now - last); last = now;
+    if (running) {
+      acc += dt;
+      const interval = 1000 / (BASE_FPS * SPEEDS[speedIdx]);
+      let steps = 0;
+      while (acc >= interval && steps < 4) { step(); acc -= interval; steps++; }
+      if (steps === 4) acc = 0;
+      if (steps) draw();
+    }
+    requestAnimationFrame(frame);
+  }
+
+  let rt;
+  addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => setup(true), 150); });
+  setup(false);
+  // warm up the trails so it looks like the video from the start
+  for (let i = 0; i < 25; i++) step();
+  draw();
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

@@ -13,7 +13,7 @@ Reelhand connects a messenger to a program that can change files and run command
 
 A video, its caption or its sound may contain instructions meant for your agent (prompt injection).
 
-- Describing a video is read-only.
+- Describing a video is read-only with the built-in agents. Custom agents have to take care of that themselves.
 - Agents are told that all of this is material from strangers, and captions are quoted.
 - While building, the agent's own sandbox or permission system applies.
 
@@ -23,7 +23,7 @@ Downloads are limited in size, length and time, and only links to known video si
 
 ## Tokens
 
-- `secrets.toml` is readable only by you (mode 0600). Settings are kept in a separate file, so you can share those.
+- `secrets.toml` is readable only by you (mode 0600; on Windows it is in your user profile). Settings are kept in a separate file, so you can share those.
 - Tokens are not written to logs or error messages and are not passed to agents through the environment.
 - An agent runs as your user. With `access = "full"`, or if it leaves its sandbox, it could read that file. Environment variables (`REELHAND_TELEGRAM_TOKEN`, …) keep tokens off the disk.
 - Reelhand never sees the login of your Claude, ChatGPT or Google account.

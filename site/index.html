@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reelhand: send Instagram Reels and TikToks to Claude, ChatGPT or Gemini</title>
+<meta name="description" content="Open source inbox for your AI agent. Share an Instagram Reel, TikTok or YouTube Short, your agent watches it and builds what you ask for. Runs on Windows, macOS and Linux.">
+<link rel="canonical" href="https://digitaldanis.github.io/reelhand/">
+<link rel="alternate" hreflang="en" href="https://digitaldanis.github.io/reelhand/">
+<link rel="alternate" hreflang="de" href="https://digitaldanis.github.io/reelhand/de/">
+<link rel="alternate" hreflang="x-default" href="https://digitaldanis.github.io/reelhand/">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<meta name="theme-color" content="#FFF4E3">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Reelhand">
+<meta property="og:title" content="Reelhand: send Instagram Reels and TikToks to Claude, ChatGPT or Gemini">
+<meta property="og:description" content="Open source inbox for your AI agent. Share an Instagram Reel, TikTok or YouTube Short, your agent watches it and builds what you ask for. Runs on Windows, macOS and Linux.">
+<meta property="og:url" content="https://digitaldanis.github.io/reelhand/">
+<meta property="og:image" content="https://digitaldanis.github.io/reelhand/og.png">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="960">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Reelhand", "description": "Open source inbox for your AI agent. Share an Instagram Reel, TikTok or YouTube Short, your agent watches it and builds what you ask for. Runs on Windows, macOS and Linux.", "applicationCategory": "DeveloperApplication", "operatingSystem": "Windows, macOS, Linux", "url": "https://digitaldanis.github.io/reelhand/", "downloadUrl": "https://github.com/digitaldanis/reelhand/releases/latest", "image": "https://digitaldanis.github.io/reelhand/og.png", "license": "https://opensource.org/license/mit", "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "sameAs": ["https://github.com/digitaldanis/reelhand"]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can Claude watch Instagram Reels and TikToks?", "acceptedAnswer": {"@type": "Answer", "text": "Not by itself. Reelhand downloads the video, turns it into contact sheets, single frames, the caption and optionally a transcript, and gives that to Claude Code. ChatGPT (Codex) and Gemini (Antigravity) work the same way."}}, {"@type": "Question", "name": "Does it cost anything?", "acceptedAnswer": {"@type": "Answer", "text": "Reelhand is free and open source under the MIT license. Your agent uses the plan you already have."}}, {"@type": "Question", "name": "Do I need a server?", "acceptedAnswer": {"@type": "Answer", "text": "No. It runs on your computer and asks Instagram and Telegram for new messages, so it works behind any router. The computer has to be on."}}, {"@type": "Question", "name": "Is my Instagram account at risk?", "acceptedAnswer": {"@type": "Answer", "text": "Reelhand uses Meta’s official messaging API with a separate account for your agent. It never asks for a password."}}, {"@type": "Question", "name": "Which systems does it run on?", "acceptedAnswer": {"@type": "Answer", "text": "Windows, macOS and Linux."}}]}]</script>
+<style>@font-face{font-family:B;src:url(fonts/bricolage.woff2) format("woff2");font-weight:200 800;font-display:swap}
+:root{--c:#FFF4E3;--i:#1C1512;--r:#FF5130;--m:#6b5a50}*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{background:var(--c);color:var(--i);font:480 19px/1.5 B,system-ui,sans-serif;overflow-x:hidden}
+.w{width:min(1160px,100% - 44px);margin:auto}a{color:inherit}:focus-visible{outline:3px solid var(--i);outline-offset:3px;border-radius:6px}
+nav{display:flex;align-items:center;gap:22px;padding:22px 0;font-weight:650}nav b{display:flex;align-items:center;gap:11px;margin-right:auto;font-size:22px;letter-spacing:-.4px}nav img{width:40px}nav a{text-decoration:none}nav a:hover{text-decoration:underline}
+h1,h2{font-weight:800;letter-spacing:-.043em;line-height:.95;text-wrap:balance}h1{font-size:clamp(54px,10.6vw,142px);margin:56px 0 30px}h2{font-size:clamp(38px,5.6vw,72px)}
+.lead{font-size:clamp(20px,2vw,25px);line-height:1.4;max-width:34em;text-wrap:pretty}.btns{display:flex;flex-wrap:wrap;gap:12px;margin:32px 0 58px}
+.btn{padding:15px 26px;border-radius:99px;background:var(--i);color:var(--c);text-decoration:none;font-weight:680;transition:background .15s}.btn:hover{background:#000}.btn.o{background:none;color:inherit;box-shadow:inset 0 0 0 2.5px var(--i)}.btn.o:hover{background:#1c151214}
+video{display:block;width:100%;height:auto;border-radius:26px;background:var(--r)}
+.play{background:var(--r);margin-top:110px;padding:100px 0}.play .w{display:grid;grid-template-columns:1fr 400px;gap:60px;align-items:center}.play p{margin-top:28px;max-width:29em;font-size:21px;font-weight:540}
+iframe{width:400px;height:740px;border:10px solid var(--i);border-radius:46px;background:#000;display:block;margin:auto}
+section{padding:110px 0 0}ol{list-style:none;padding:0;margin-top:46px;display:grid;grid-template-columns:repeat(3,1fr);gap:44px}ol h3{font-size:31px;letter-spacing:-.03em;font-weight:780;border-top:4px solid var(--i);padding:18px 0 8px}ol p,.two p{color:var(--m);font-weight:500}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:64px}.two h2{font-size:clamp(34px,4.2vw,54px);margin-bottom:22px}
+details{border-top:2px solid #1c151226;padding:20px 0}details:last-child{border-bottom:2px solid #1c151226}summary{cursor:pointer;font-weight:680;font-size:22px;letter-spacing:-.02em}details p{padding-top:10px;max-width:42em;color:var(--m);font-weight:500}.faq h2{margin-bottom:38px}
+.end{background:var(--i);color:var(--c);margin-top:120px;padding:110px 0 40px}.end .btn{background:var(--r);color:var(--i)}.end .btn:hover{background:#ff6b4e}.end .btns{margin:38px 0 100px}footer{font-size:15px;color:#b39c90}
+@media(max-width:860px){iframe{zoom:.86}.play .w,.two,ol{grid-template-columns:1fr}.play{padding:70px 0}nav .st{display:none}h1{margin-top:34px}section{padding-top:80px}video{border-radius:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}</style>
+</head>
+<body>
+<header class="w">
+<nav><b><img src="logo.svg" alt="" width="40" height="40">Reelhand</b><a href="de/" hreflang="de" lang="de">Deutsch</a><a class="st" href="https://github.com/digitaldanis/reelhand">Star on GitHub</a></nav>
+<h1>Send a reel.<br>Get it for real.</h1>
+<p class="lead">Share an Instagram Reel or a TikTok with your own AI agent. It watches the video, opens a new chat and builds what you ask for, on your computer.</p>
+<div class="btns"><a class="btn" href="https://github.com/digitaldanis/reelhand/releases/latest">Download</a><a class="btn o" href="https://github.com/digitaldanis/reelhand">See the code</a></div>
+<video src="demo.mp4" poster="poster.jpg" width="1200" height="674" muted autoplay loop playsinline controls aria-label="Animation: a reel is shared with a chat, the agent builds a drawable website from it"></video>
+</header>
+<main>
+<div class="play"><div class="w"><div><h2>This was built from a reel.</h2><p>The agent got a six second clip and the sentence “can you build me this as a website? let me draw with my finger”. Two minutes later, this was in the chat. “Make it orange” took 25 more seconds. Go on, draw on it.</p></div><iframe src="life.html" title="The website the agent built, ready to draw on" loading="lazy" sandbox="allow-scripts"></iframe></div></div>
+<section class="w"><h2>Your phone is the remote.</h2><ol><li><h3>Share</h3><p>Tap share and pick your agent, on Instagram or Telegram. TikTok, Shorts, X and Reddit work through Telegram.</p></li><li><h3>Watch</h3><p>Reelhand turns the video into pictures, words and context, so your agent sees what you saw. No message? It tells you what is in it.</p></li><li><h3>Build</h3><p>Add a sentence and it opens a new chat with its own folder. You get the result and a screenshot. Keep writing to change it.</p></li></ol></section>
+<section class="w two"><div><h2>Bring the agent you already have.</h2><p>Reelhand starts the official Claude Code, Codex or Antigravity program with your own login. No extra subscription, no Reelhand account, no server in between.</p></div><div><h2>Yours alone.</h2><p>Strangers get no answer until they send a one-time code that you created. Watching a video never runs a command. It is open source, so you can check every line.</p></div></section>
+<section class="w faq"><h2>Questions</h2><details><summary>Can Claude watch Instagram Reels and TikToks?</summary><p>Not by itself. Reelhand downloads the video, turns it into contact sheets, single frames, the caption and optionally a transcript, and gives that to Claude Code. ChatGPT (Codex) and Gemini (Antigravity) work the same way.</p></details><details><summary>Does it cost anything?</summary><p>Reelhand is free and open source under the MIT license. Your agent uses the plan you already have.</p></details><details><summary>Do I need a server?</summary><p>No. It runs on your computer and asks Instagram and Telegram for new messages, so it works behind any router. The computer has to be on.</p></details><details><summary>Is my Instagram account at risk?</summary><p>Reelhand uses Meta’s official messaging API with a separate account for your agent. It never asks for a password.</p></details><details><summary>Which systems does it run on?</summary><p>Windows, macOS and Linux.</p></details></section>
+</main>
+<div class="end"><div class="w"><h2>Next time you think “I want that”, share it.</h2><div class="btns"><a class="btn" href="https://github.com/digitaldanis/reelhand">Star on GitHub</a></div><footer>MIT licensed. Not affiliated with Meta, TikTok, Telegram, Anthropic, OpenAI or Google.</footer></div></div>
+<script>if(matchMedia('(prefers-reduced-motion:reduce)').matches){const v=document.querySelector('video');v.removeAttribute('autoplay');v.pause()}</script>
+</body>
+</html>

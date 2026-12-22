@@ -1,6 +1,7 @@
 # Reelhand settings. `reelhand init` writes this file for you:
 #   Linux  ~/.config/reelhand/config.toml
 #   macOS  ~/Library/Application Support/reelhand/config.toml
+#   Windows  %APPDATA%\reelhand\config.toml
 # Everything is optional. Tokens do NOT belong here, they live in secrets.toml.
 
 language = "en"             # Reelhand's own messages: en | de

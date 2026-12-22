@@ -4,15 +4,20 @@ on:
     tags: ["v*"]
 permissions:
   contents: write
+defaults:
+  run:
+    shell: bash
 jobs:
   build:
     strategy:
+      fail-fast: false
       matrix:
         include:
           - { os: ubuntu-22.04, target: x86_64-unknown-linux-gnu }
           - { os: ubuntu-22.04-arm, target: aarch64-unknown-linux-gnu }
           - { os: macos-latest, target: aarch64-apple-darwin }
           - { os: macos-latest, target: x86_64-apple-darwin }
+          - { os: windows-latest, target: x86_64-pc-windows-msvc }
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v5
@@ -24,9 +29,30 @@ jobs:
           TAG: ${{ github.ref_name }}
         run: |
           name="reelhand-${{ matrix.target }}"
+          out="target/${{ matrix.target }}/release"
           mkdir "$name"
-          cp "target/${{ matrix.target }}/release/reelhand" README.md LICENSE config.example.toml "$name/"
-          tar czf "$name.tar.gz" "$name"
-          shasum -a 256 "$name.tar.gz" > "$name.tar.gz.sha256"
+          cp README.md LICENSE config.example.toml "$name/"
+          if [ "$RUNNER_OS" = Windows ]; then
+            cp "$out/reelhand.exe" "$name/"
+            file="$name.zip"; 7z a "$file" "$name" >/dev/null
+          else
+            cp "$out/reelhand" "$name/"
+            file="$name.tar.gz"; tar czf "$file" "$name"
+          fi
+          shasum -a 256 "$file" > "$file.sha256"
           gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --generate-notes --verify-tag || true
-          gh release upload "$TAG" "$name.tar.gz" "$name.tar.gz.sha256" --clobber
+          gh release upload "$TAG" "$file" "$file.sha256" --clobber
+  install:
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+      - if: runner.os != 'Windows'
+        run: sh install.sh && ~/.local/bin/reelhand --version
+      - if: runner.os == 'Windows'
+        shell: powershell
+        run: Get-Content install.ps1 -Raw | Invoke-Expression; reelhand --version

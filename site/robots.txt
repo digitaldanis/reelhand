@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://digitaldanis.github.io/reelhand/sitemap.xml

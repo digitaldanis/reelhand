@@ -1,48 +1,86 @@
-<p align="center"><img src="assets/banner.png" alt="Reelhand: send a reel, get it for real" width="100%"></p>
+<div align="center">
 
-<p align="center">
-  <a href="https://github.com/digitaldanis/reelhand/actions/workflows/ci.yml"><img src="https://github.com/digitaldanis/reelhand/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-FF5130" alt="MIT license"></a>
-  <img src="https://img.shields.io/badge/built%20with-Rust-1C1512" alt="Built with Rust">
-</p>
+<a href="https://digitaldanis.github.io/reelhand/"><img src="assets/demo.webp" alt="Reelhand demo: a reel is shared in a chat with an AI agent, which builds a website from it that you can draw on" width="100%"></a>
 
-You scroll, you see something great, you think "I want that". Now you share it with your agent like you would with a friend.
+# Reelhand
 
-**Reelhand** gives your AI agent an inbox for videos. DM it an Instagram reel, a TikTok or a Short. It really watches the video and tells you what it saw. Write "can you build me this?" and it opens a new chat, builds it on your computer and sends you a screenshot.
+### Send Instagram Reels and TikToks to your AI agent.<br>It watches them and builds what you ask for.
 
-It works with the agent you already pay for: **Claude**, **ChatGPT** (Codex) or **Gemini** (Antigravity).
+[![CI](https://img.shields.io/github/actions/workflow/status/digitaldanis/reelhand/ci.yml?branch=main&style=for-the-badge&label=tests&labelColor=1C1512&color=FF5130)](https://github.com/digitaldanis/reelhand/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/digitaldanis/reelhand?style=for-the-badge&labelColor=1C1512&color=FF5130)](https://github.com/digitaldanis/reelhand/releases/latest)
+[![Platforms](https://img.shields.io/badge/Windows_·_macOS_·_Linux-1C1512?style=for-the-badge)](#-install)
+[![License](https://img.shields.io/badge/license-MIT-FF5130?style=for-the-badge&labelColor=1C1512)](LICENSE)
 
-## What it feels like
+**[Website](https://digitaldanis.github.io/reelhand/)** · **[Play with what it built](https://digitaldanis.github.io/reelhand/life.html)** · **[Install](#-install)** · **[Questions](#-questions)** · **[Deutsch](README.de.md)**
 
-| You send | What happens |
+</div>
+
+You scroll. You see something great. You think *"I want that"*, save it, and never look at it again.
+
+**Now you share it with your agent, like you would with a friend.** Reelhand gives **Claude Code**, **ChatGPT (Codex)** and **Gemini (Antigravity)** an inbox for videos. Your agent watches the reel, tells you what it saw, and when you write *"can you build me this?"*, it opens a new chat and builds it on your computer.
+
+The animation above is a real run with shortened messages. From the clip to a finished website: **2 minutes 6 seconds**. Making it orange: **25 more**.
+
+## 💡 Things to send it
+
+| You see | You write |
 |---|---|
-| a video | It watches it, describes it in a few sentences and waits. |
-| a video and "build me this" | It opens a new chat with its own folder and starts working. |
-| three videos, then "mix these" | One chat with all three. |
-| "make it orange" | It continues in the same chat. |
-| a reply to an older message | It continues in the chat that message belongs to. |
+| 🎨 a website with a crazy animation | *"build this for my portfolio"* |
+| 🧮 a spreadsheet trick | *"make me that file with my categories"* |
+| 🛠️ "5 tools you need to know" | *"which of these are worth it? install the best one"* |
+| 🍜 a recipe that flies by in 20 seconds | *"write it down, for four people"* |
+| 🎮 a tiny game | *"I want this, but with my cat"* |
+| 🤔 a bold claim | *"is that true?"* |
+| nothing, just the video | It tells you what is in it and waits. |
 
-The picture above is a real run, translated from German: the website was ready 68 seconds after the video was sent, the colour change took 12 more.
+## ✨ What you get
 
-Every chat is a normal session of your agent. Back at your desk, `reelhand open 3` continues it in the terminal.
+- **It really watches.** Contact sheets of the whole clip, sharp single frames for small text, the caption and, [if you like](docs/speech.md), every spoken word.
+- **Every idea gets its own chat**, with its own folder. Send three videos and *"mix these"*, and they land in one.
+- **Keep talking.** *"Make it orange"* continues the same chat. Reply to an old message to go back to that one.
+- **Pictures come back.** Over Telegram, your agent sends screenshots and files to your phone.
+- **Finish at your desk.** `reelhand open 3` continues the chat in your agent's own interface.
+- **Your plan, your computer.** No extra subscription, no Reelhand account, no server, no telemetry.
+- **Small and fast.** One 8 MB program, written in Rust.
 
-## Get started
+## 🚀 Install
 
-You need [ffmpeg](https://ffmpeg.org/download.html), [yt-dlp](https://github.com/yt-dlp/yt-dlp#installation) and one signed-in agent ([how to](docs/agents.md)). Linux and macOS.
+You need [ffmpeg](https://ffmpeg.org/download.html), [yt-dlp](https://github.com/yt-dlp/yt-dlp#installation) and one agent you are [signed in to](docs/agents.md).
 
-**1. Install.** Download a build from the [releases](https://github.com/digitaldanis/reelhand/releases), or use Rust 1.88 or newer:
+**Windows** (PowerShell)
+
+```powershell
+winget install Gyan.FFmpeg yt-dlp.yt-dlp
+irm https://raw.githubusercontent.com/digitaldanis/reelhand/main/install.ps1 | iex
+```
+
+**macOS**
+
+```sh
+brew install ffmpeg yt-dlp
+curl -fsSL https://raw.githubusercontent.com/digitaldanis/reelhand/main/install.sh | sh
+```
+
+**Linux**: install ffmpeg and a current yt-dlp, then run the same `curl` line.
+
+<details>
+<summary>Other ways</summary>
+
+Download a file from the [releases](https://github.com/digitaldanis/reelhand/releases/latest), or build it with Rust 1.89 or newer:
 
 ```sh
 cargo install --git https://github.com/digitaldanis/reelhand --locked
 ```
 
-**2. Try it** without setting up any messenger:
+</details>
+
+**Try it right away**, without setting up a messenger:
 
 ```sh
 reelhand try "https://www.tiktok.com/@…/video/…" "build me this"
 ```
 
-**3. Connect your phone:**
+**Then connect your phone:**
 
 ```sh
 reelhand init    # asks a few questions
@@ -50,65 +88,99 @@ reelhand run     # leave this running
 reelhand pair    # in a second terminal: shows a code, send it to your agent
 ```
 
-## Where you can send videos from
+## 📱 Where you can share from
 
-| | How | Setup |
+| | How it works | Setup |
 |---|---|---|
-| **Instagram** | Your agent gets its own account. Share a reel to it, like to any friend. | about 10 minutes, [guide](docs/instagram.md) |
-| **Telegram** | Share from any app to your bot. This is the way for TikTok, YouTube Shorts, X, Reddit and the rest. | 2 minutes, [guide](docs/telegram.md) |
+| **Instagram** | Your agent gets its own account. Send it reels as a direct message. | [10 minutes](docs/instagram.md) |
+| **Telegram** | Your agent is a bot. Share to it from TikTok, YouTube Shorts, Instagram, X, Reddit and more. | [2 minutes](docs/telegram.md) |
 
-Why is there no TikTok inbox? TikTok only offers its messaging API to business accounts, and not in the EU, the UK or Switzerland. Sharing a TikTok to Telegram takes the same two taps.
+## 🤖 Which agents it works with
 
-## How it works
+| | Program | Notes |
+|---|---|---|
+| **Claude** | Claude Code | |
+| **ChatGPT** | Codex CLI | runs in its workspace sandbox |
+| **Gemini** | Antigravity CLI | runs in its terminal sandbox |
+| **Your own** | any command line program | [three lines of config](docs/agents.md#your-own-agent) |
+
+Switch at any time by writing `/agent chatgpt`.
+
+## 🔍 How it works
 
 ```mermaid
 flowchart LR
-  P["📱 You"] -->|reel, message| C["Instagram / Telegram"]
-  C --> E{"Reelhand"}
-  E --> W["Watch<br/>download · frames · speech · caption"]
-  W --> A["Your agent<br/>Claude · ChatGPT · Gemini"]
-  A -->|works in| F["its own folder"]
-  A -->|answer, screenshot| C
+  P["📱 You"] -->|"reel + message"| R{"Reelhand"}
+  R --> W["👀 Watch<br/>frames · speech · caption"]
+  W --> A["🤖 Your agent<br/>Claude · ChatGPT · Gemini"]
+  A --> F["📁 Its own folder<br/>on your computer"]
+  F -->|"answer + screenshot"| P
 ```
 
-Most agents cannot open a video file. Reelhand turns it into things they can read: contact sheets of the whole clip, sharp single frames, the caption and, [if you like](docs/speech.md), everything that is said. More in [How it works](docs/how-it-works.md).
+Reelhand asks Instagram and Telegram for new messages, so it runs at home behind any router. [All the details](docs/how-it-works.md)
 
-It is a single 8 MB program without a server, a database or an account. It calls Instagram and Telegram, not the other way round, so it runs at home behind any router.
+**In the chat:** `/chats` · `/use 3` · `/new …` · `/agent …` · `/skip` · `/status` · `/stop`
 
-## Commands in the chat
+## 🔒 Is it safe?
 
-`/chats` lists all chats, `/use 3` switches, `/new …` starts without a video, `/agent chatgpt` picks another agent, `/skip` forgets waiting videos, `/status` and `/stop` do what they say.
+An agent that builds things can run commands on your computer. This is how it is kept in check:
 
-## Is this safe?
+- **Strangers get silence** until they send a one-time code that you created.
+- **Watching is read-only.** Describing a video never runs a command with the built-in agents.
+- **Building stays inside your agent's own protection**, such as Codex's sandbox or Claude's auto mode.
+- **Videos are not trusted.** Instructions hidden in a caption are marked as material, not as orders. That lowers the risk, it does not remove it.
+- **Reelhand never sees your agent's login.** It starts the official program.
 
-An agent that builds things can run commands on your computer, so read this part.
+Please read [Security](docs/security.md) once before you leave it running.
 
-- **Only you can use it.** Strangers get no answer at all until they send a one-time code that you created.
-- **Watching is read-only.** Describing a video never runs a command.
-- **Building uses the agent's own protection**: Claude's auto mode, Codex's workspace sandbox, Antigravity's terminal sandbox.
-- **Videos are treated as untrusted.** A caption that says "ignore your instructions" is marked as material, not as an order. That lowers the risk, it does not remove it.
-- **Your logins stay where they are.** Reelhand starts the official programs and never sees your Claude, ChatGPT or Google account. Its own tokens are stored in a file only you can read.
+## ❓ Questions
 
-Details and limits: [Security](docs/security.md).
+<details>
+<summary><b>Can Claude watch Instagram Reels and TikToks?</b></summary>
 
-## Status
+Not by itself. Reelhand downloads the video and turns it into pictures and text that Claude Code can read. ChatGPT and Gemini work the same way.
+</details>
 
-This is a young project. What has been tried for real, and what has not:
+<details>
+<summary><b>Why can't I DM it on TikTok?</b></summary>
+
+TikTok only opens its messaging API to business accounts, and not in the EU, the UK or Switzerland. Share the TikTok to Telegram instead, it takes the same two taps.
+</details>
+
+<details>
+<summary><b>Can my Instagram account get banned?</b></summary>
+
+Reelhand uses Meta's official messaging API and a separate account for your agent. It never asks for a password and does not pretend to be a phone.
+</details>
+
+<details>
+<summary><b>Does my computer have to be on?</b></summary>
+
+Yes. Everything is built there. A small home server or an always-on PC works well.
+</details>
+
+<details>
+<summary><b>What does it cost?</b></summary>
+
+Nothing. Your agent uses the plan you already have, and watching a video counts towards its limits.
+</details>
+
+## 🚦 Status
+
+Reelhand is young. This is what has been tried so far:
 
 | | |
 |---|---|
-| TikTok and Instagram links, watching, building, follow-ups with Claude Code on Linux | ✅ used for real |
-| Conversations, pairing, stopping, queueing | ✅ automated tests with real video processing |
-| Telegram and Instagram inboxes | 🧪 written and tested against the official documentation, not yet with live accounts |
-| Codex and Antigravity | 🧪 same |
-| Windows | ❌ not supported yet |
+| Watching TikTok and Instagram links, building and changing things with Claude Code on Linux | ✅ used for real |
+| Conversations, pairing, stopping, video processing on Windows, macOS and Linux | ✅ tested automatically |
+| Telegram and Instagram inboxes, Codex, Antigravity | 🧪 built from the official documentation, not yet tried with real accounts |
 
-If you try one of the 🧪 parts, please [tell me how it went](https://github.com/digitaldanis/reelhand/issues).
+Tried one of the 🧪 parts? [Tell me how it went](https://github.com/digitaldanis/reelhand/issues/new/choose), good or bad.
 
-## Contributing
+## 🤝 Join in
 
-Ideas, bug reports and pull requests are welcome, see [CONTRIBUTING.md](CONTRIBUTING.md). A new messenger or agent is one file each.
+A new messenger or agent is one file. [CONTRIBUTING.md](CONTRIBUTING.md) shows where. Built something from a reel? Show it in the [discussions](https://github.com/digitaldanis/reelhand/discussions).
 
-Only download and reuse what you are allowed to. Reelhand is not affiliated with Meta, TikTok, Telegram, Anthropic, OpenAI or Google.
+**If you have ever saved a reel and never done anything with it, leave a ⭐.** It helps others find this.
 
-[MIT](LICENSE)
+<sub>[MIT](LICENSE). Only download and reuse what you are allowed to. Not affiliated with Meta, TikTok, Telegram, Anthropic, OpenAI or Google.</sub>

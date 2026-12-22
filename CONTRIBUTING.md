@@ -6,7 +6,7 @@ Thanks for helping! For anything bigger, open an issue first so we can talk abou
 cargo fmt && cargo clippy --all-targets -- -D warnings && cargo test
 ```
 
-The tests need ffmpeg. They use no accounts and no network.
+The tests need ffmpeg. They use no accounts and no network. On Windows, run them from Git Bash.
 
 | Want to add | Look at |
 |---|---|

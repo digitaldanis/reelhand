@@ -3,13 +3,14 @@ name = "reelhand"
 version = "0.2.0"
 edition = "2024"
 rust-version = "1.89"
-description = "Send a reel. Get it for real. DM videos to your own AI agent: it watches them and builds what you ask for."
+description = "Send Instagram Reels and TikToks to Claude, ChatGPT or Gemini. Your agent watches them and builds what you ask for."
 license = "MIT"
 repository = "https://github.com/digitaldanis/reelhand"
+homepage = "https://digitaldanis.github.io/reelhand/"
 readme = "README.md"
 keywords = ["agent", "instagram", "telegram", "claude", "codex"]
 categories = ["command-line-utilities"]
-exclude = ["assets/*.png", ".github"]
+exclude = ["assets", "site", ".github"]
 
 [dependencies]
 anyhow = "1"

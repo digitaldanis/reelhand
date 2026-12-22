@@ -32,17 +32,21 @@ There is one frame per second, at least 8 and at most 36. Longer videos are samp
 
 ## Where things are stored
 
-| | Linux | macOS |
-|---|---|---|
-| Settings, tokens | `~/.config/reelhand/` | `~/Library/Application Support/reelhand/` |
-| State, watched videos | `~/.local/share/reelhand/` | same as above |
-| Chats | `~/reelhand/` | `~/reelhand/` |
+| | Linux | macOS | Windows |
+|---|---|---|---|
+| Settings, tokens | `~/.config/reelhand/` | `~/Library/Application Support/reelhand/` | `%APPDATA%\reelhand\` |
+| State, watched videos | `~/.local/share/reelhand/` | same as above | same as above |
+| Chats | `~/reelhand/` | `~/reelhand/` | `%USERPROFILE%\reelhand\` |
 
 `REELHAND_HOME` puts settings and state into a folder of your choice. Nothing is deleted automatically; watched videos in `videos/` can be removed at any time.
 
 All settings are explained in [`config.example.toml`](../config.example.toml).
 
-## Start it with your computer (Linux)
+## Start it with your computer
+
+**Windows:** press Win+R, open `shell:startup` and create a shortcut there with the target `%LOCALAPPDATA%\Programs\reelhand\reelhand.exe run`.
+
+**Linux:**
 
 `~/.config/systemd/user/reelhand.service`:
 
@@ -51,7 +55,7 @@ All settings are explained in [`config.example.toml`](../config.example.toml).
 Description=Reelhand
 
 [Service]
-ExecStart=%h/.cargo/bin/reelhand run
+ExecStart=%h/.local/bin/reelhand run
 Environment=PATH=%h/.local/bin:%h/.cargo/bin:/usr/local/bin:/usr/bin:/bin
 Restart=on-failure
 RestartSec=10
